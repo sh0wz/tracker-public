@@ -1,0 +1,323 @@
+---
+---
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap');
+
+@import "jekyll-theme-cayman";
+
+/* ==========================================================================
+   Identidade visual do Van Der Play Tracker
+   Cores extraídas das capturas de tela em images/tracker.
+   Ajuste a aparência do site alterando apenas estas variáveis.
+   ========================================================================== */
+
+:root {
+  /* Fundos */
+  --cor-fundo: #101010;            /* fundo principal das telas */
+  --cor-painel: #202831;           /* botões e cartões */
+  --cor-painel-escuro: #181c20;    /* barra de rodapé / botões inativos */
+  --cor-faixa: #414852;            /* faixa de subtítulo e bordas inativas */
+
+  /* Destaque */
+  --cor-destaque: #e62429;         /* barra de título e borda do item selecionado */
+  --cor-destaque-escuro: #b81c20;  /* hover/pressionado (derivada) */
+  --cor-destaque-claro: #ff696a;   /* texto "LOSER" — usado em links (contraste 6,8:1) */
+
+  /* Texto */
+  --cor-texto-forte: #f6f6f6;      /* títulos e rótulos de botão */
+  --cor-texto: #c5c6cd;            /* texto corrido (11:1 sobre o fundo) */
+  --cor-texto-suave: #9499a4;      /* texto desabilitado / secundário */
+  --cor-texto-no-destaque: #ffffff;
+
+  /* Bordas */
+  --cor-borda: #414852;
+  --cor-borda-destaque: var(--cor-destaque);
+
+  /* Estados */
+  --cor-sucesso: #acda83;          /* "WINNER" */
+  --cor-erro: #ff696a;             /* "LOSER" */
+  --cor-alerta: #e8b84a;
+
+  /* Tipografia */
+  --fonte-display: 'Pixelify Sans', 'Courier New', monospace;
+  --fonte-texto: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --fonte-codigo: Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+
+  /* Elementos visuais: cantos retos, bordas de 2px, sem sombras suaves */
+  --raio: 0;
+  --borda-grossa: 2px;
+  --borda-fina: 1px;
+}
+
+/* ---------- Base ---------- */
+
+html {
+  background-color: var(--cor-fundo);
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+#skip-to-content {
+  background-color: var(--cor-painel);
+  color: var(--cor-texto-forte);
+  border: var(--borda-grossa) solid var(--cor-borda-destaque);
+}
+
+/* ---------- Cabeçalho: barra de título vermelha do app ---------- */
+
+.page-header {
+  color: var(--cor-texto-no-destaque);
+  background-color: var(--cor-destaque);
+  background-image: none;
+  border-bottom: 6px solid var(--cor-faixa);
+}
+
+.page-header .app-icon {
+  display: block;
+  width: 64px;
+  height: auto;
+  margin: 0 auto 1rem;
+  image-rendering: pixelated;
+}
+
+.project-name {
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.project-tagline {
+  color: var(--cor-texto-no-destaque);
+  opacity: 1;
+  font-family: var(--fonte-texto);
+  font-weight: 400;
+}
+
+/* ---------- Botões: retângulos escuros com borda de 2px ---------- */
+
+.btn {
+  font-family: var(--fonte-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-forte);
+  background-color: var(--cor-painel);
+  border: var(--borda-grossa) solid var(--cor-fundo);
+  border-radius: var(--raio);
+  box-shadow: 4px 4px 0 var(--cor-fundo);
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.1s;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--cor-texto-forte);
+    background-color: var(--cor-fundo);
+    border-color: var(--cor-texto-forte);
+    text-decoration: none;
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--cor-fundo);
+  }
+
+  &:focus-visible {
+    outline: var(--borda-grossa) solid var(--cor-texto-forte);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Conteúdo ---------- */
+
+.main-content {
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  word-wrap: break-word;
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--cor-texto-forte);
+    font-family: var(--fonte-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+
+  h1 {
+    padding-bottom: 0.4rem;
+    border-bottom: var(--borda-grossa) solid var(--cor-destaque);
+  }
+
+  /* Faixa vermelha à esquerda, como o cartão do jogador vencedor */
+  h2 {
+    margin-top: 2.5rem;
+    padding: 0.35rem 0.75rem;
+    background-color: var(--cor-painel);
+    border-left: 4px solid var(--cor-destaque);
+  }
+
+  h3 {
+    color: var(--cor-texto-forte);
+    border-bottom: var(--borda-fina) solid var(--cor-borda);
+    padding-bottom: 0.25rem;
+  }
+
+  h4, h5, h6 {
+    color: var(--cor-texto);
+  }
+
+  p, li {
+    color: var(--cor-texto);
+  }
+
+  strong {
+    color: var(--cor-texto-forte);
+  }
+
+  /* Links */
+  a {
+    color: var(--cor-destaque-claro);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--cor-texto-forte);
+      text-decoration-color: var(--cor-destaque);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* Listas */
+  ul, ol {
+    padding-left: 1.5rem;
+  }
+
+  li {
+    margin: 0.3rem 0;
+  }
+
+  ul > li::marker {
+    color: var(--cor-destaque);
+  }
+
+  ol > li::marker {
+    color: var(--cor-destaque-claro);
+    font-family: var(--fonte-display);
+  }
+
+  /* Código */
+  code {
+    color: var(--cor-texto-forte);
+    background-color: var(--cor-painel);
+    border: var(--borda-fina) solid var(--cor-borda);
+    border-radius: var(--raio);
+    font-family: var(--fonte-codigo);
+  }
+
+  pre {
+    color: var(--cor-texto-forte);
+    background-color: var(--cor-painel-escuro);
+    border: var(--borda-fina) solid var(--cor-borda);
+    border-left: 4px solid var(--cor-destaque);
+    border-radius: var(--raio);
+
+    > code {
+      color: var(--cor-texto-forte);
+      background-color: transparent;
+      border: 0;
+    }
+  }
+
+  .highlight {
+    background-color: var(--cor-painel-escuro);
+
+    /* Cores do realce de sintaxe ajustadas para fundo escuro */
+    .c, .cm, .c1, .cs { color: var(--cor-texto-suave); }
+    .k, .kd, .kn, .kr, .kt, .nt { color: var(--cor-destaque-claro); }
+    .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx { color: var(--cor-sucesso); }
+    .m, .mf, .mh, .mi, .mo, .il { color: var(--cor-alerta); }
+    .na, .nb, .nc, .nf, .nn, .nv { color: var(--cor-texto-forte); }
+  }
+
+  /* Tabelas */
+  table {
+    border-collapse: collapse;
+
+    th, td {
+      border: var(--borda-fina) solid var(--cor-borda);
+      color: var(--cor-texto);
+    }
+
+    th {
+      color: var(--cor-texto-forte);
+      background-color: var(--cor-painel);
+      font-family: var(--fonte-display);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--cor-painel-escuro);
+    }
+  }
+
+  /* Citações */
+  blockquote {
+    color: var(--cor-texto);
+    background-color: var(--cor-painel-escuro);
+    border-left: 4px solid var(--cor-destaque);
+    padding: 0.75rem 1rem;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Linhas horizontais */
+  hr {
+    height: var(--borda-grossa);
+    background-color: var(--cor-faixa);
+    border: 0;
+    margin: 2rem 0;
+  }
+
+  /* Capturas de tela: moldura como o display do Tracker, pixels nítidos */
+  img {
+    background-color: var(--cor-fundo);
+    border: var(--borda-grossa) solid var(--cor-borda);
+    image-rendering: pixelated;
+    vertical-align: top;
+  }
+
+  /* Rodapé: barra inferior do app */
+  .site-footer {
+    margin-top: 3rem;
+    padding: 1.25rem 1rem;
+    background-color: var(--cor-painel-escuro);
+    border-top: var(--borda-grossa) solid var(--cor-faixa);
+    text-align: center;
+  }
+
+  .site-footer-owner,
+  .site-footer-credits {
+    color: var(--cor-texto-suave);
+  }
+
+  .site-footer a {
+    color: var(--cor-texto);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--cor-texto-forte);
+    }
+  }
+}
