@@ -1,5 +1,19 @@
 # Changelog
 
+## Companion PC 0.11.0
+
+Includes Tracker firmware **0.36.6**.
+
+### Added
+
+- Added a **Support on Buy Me a Coffee** button to **About** for donations to the Tracker project.
+
+### Changed
+
+- Replaced the links in **About** with icon buttons for Shopee, Instagram, email, and project documentation.
+- The buttons in **About Van Der Play** and **Support the Project** sit side by side when space allows and stack on the left in narrower windows.
+- The Companion opens maximized to give the **Maintenance** controls and **About** buttons more room.
+
 ## Companion PC 0.10.0
 
 Includes Tracker firmware **0.36.6**.

@@ -44,4 +44,4 @@ I created the Tracker and Companion through **Van Der Play**, my store, where I 
 
 ## ✉️ Contact Me
 
-[Send me an email](mailto:vanderplay0@gmail.com)
+[Send me an email](mailto:vanderplay0@gmail.com) · `vanderplay0@gmail.com`
