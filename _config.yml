@@ -4,7 +4,7 @@ theme: jekyll-theme-cayman
 show_downloads: true
 download_url: /releases/Companion.exe
 lang: en-US
-description_pt_br: Leia a documentação para aprender a montar, usar e personalizar seu Tracker.
+description_pt_br: Ler a carta explica a carta. Então por favor leia as documentações. Tudo o que você precisa saber está aqui.
 defaults:
   - scope:
       path: ""
