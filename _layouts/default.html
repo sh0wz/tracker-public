@@ -17,12 +17,9 @@
     <header class="page-header" role="banner">
       <h1 class="project-name"><a href="{{ '/' | relative_url }}">{{ page.title | default: site.title | default: site.github.repository_name }}</a></h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
-      {% if site.github.is_project_page %}
-        <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
-      {% endif %}
       {% if site.show_downloads %}
         <a href="{{ site.download_url | relative_url }}" class="btn" download>Companion.exe</a>
-        <a href="{{ site.github.releases_url }}" class="btn">Todas as versões</a>
+        <a href="{{ site.github.releases_url }}" class="btn">All Releases</a>
       {% endif %}
     </header>
 
@@ -30,10 +27,8 @@
       {{ content }}
 
       <footer class="site-footer">
-        {% if site.github.is_project_page %}
-          <span class="site-footer-owner"><a href="{{ site.github.repository_url }}">{{ site.github.repository_name }}</a> é mantido por <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a>.</span>
-        {% endif %}
-        <span class="site-footer-credits">Página gerada pelo <a href="https://pages.github.com">GitHub Pages</a>.</span>
+        <strong class="site-footer-owner">Support the Project</strong>
+        <span class="site-footer-credits">Give the project a <a href="{{ site.github.repository_url }}">star on GitHub</a> or share the tracker with your playgroup.</span>
       </footer>
     </main>
   </body>

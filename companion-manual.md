@@ -4,7 +4,7 @@ Companion PC is the Windows app for the [Tracker](tracker-manual.md). Use it to 
 
 ## Open and connect
 
-1. Double-click **Companion PC.exe**.
+1. Double-click the versioned **Companion PC** executable, such as **Companion PC - 0.10.0.exe**.
 2. Connect the Tracker with a USB data cable and return it to Home.
 3. If the port is missing, click **Refresh Ports**. Choose the Tracker's port in **USB Port**, then click **Read Tracker**.
 4. When you finish, click **Disconnect** to end the Companion session before returning to play.
@@ -85,9 +85,11 @@ Click **Read Tracker**, then select **Maintenance → Tracker Firmware → Erase
 
 ## Find project information
 
-Open **About** for the story behind Tracker + Companion and the Companion version. **About Van Der Play** contains the shop, Instagram, and email links. **Support the Project** contains the project documentation and a Pix donation option when available. **Changelog** will show release notes starting with the first product release.
+Open **About** for the story behind Tracker + Companion and the Companion version. **About Van Der Play** contains the shop, Instagram, and email links. **Support the Project** contains the project documentation and a Pix donation option when available. Open **Changelog** for the release notes included with the executable. The same notes are available in the [project changelog](changelog.md).
 
 ![About tab with the product description, Companion version, and project support section](images/companion/about.png)
+
+![Changelog tab showing the Companion version, included firmware version, and release notes](images/companion/changelog.png)
 
 ## Troubleshooting
 
