@@ -84,6 +84,74 @@ body {
   image-rendering: pixelated;
 }
 
+.page-header-title {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, auto) minmax(9rem, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+
+  .project-name {
+    grid-column: 2;
+    margin: 0;
+  }
+}
+
+.language-switcher {
+  display: flex;
+  gap: 0.5rem;
+  justify-self: end;
+}
+
+.language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.125rem;
+  padding: 0.25rem 0.45rem;
+  color: var(--cor-texto-no-destaque);
+  background-color: var(--cor-painel);
+  border: var(--borda-fina) solid transparent;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+
+  img {
+    object-fit: contain;
+  }
+
+  &[aria-current="page"] {
+    background-color: transparent;
+    border-color: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: currentColor;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: var(--borda-grossa) solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@media screen and (max-width: 48rem) {
+  .page-header-title {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+
+    .project-name {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+
+  .language-switcher {
+    grid-row: 1;
+  }
+}
+
 .project-name {
   font-family: var(--fonte-display);
   font-weight: 600;
