@@ -3,3 +3,15 @@ description: Reading the card explains the card. So please read the docs. Everyt
 theme: jekyll-theme-cayman
 show_downloads: true
 download_url: /releases/Companion.exe
+lang: en-US
+description_pt_br: Leia a documentação para aprender a montar, usar e personalizar seu Tracker.
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en-US
+  - scope:
+      path: pt-br
+    values:
+      lang: pt-BR
+      layout: default

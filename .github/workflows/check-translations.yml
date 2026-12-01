@@ -1,0 +1,52 @@
+name: Revisar traduções
+
+on:
+  push:
+    paths:
+      - '*.md'
+      - 'pt-br/**'
+      - '.github/translation-sources.json'
+      - '.github/workflows/check-translations.yml'
+  pull_request:
+    paths:
+      - '*.md'
+      - 'pt-br/**'
+      - '.github/translation-sources.json'
+      - '.github/workflows/check-translations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar o inglês com as revisões traduzidas
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          revisions = json.loads(Path(".github/translation-sources.json").read_text(encoding="utf-8"))
+          warnings = []
+          for source in sorted(Path(".").glob("*.md")):
+              translation = Path("pt-br") / source.name
+              if not translation.is_file():
+                  warnings.append((source, f"Falta a tradução {translation.as_posix()}."))
+                  continue
+              digest = hashlib.sha256(source.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+              if revisions.get(source.name) != digest:
+                  warnings.append((translation, f"{source.name} mudou ou não tem revisão registrada. Revise a tradução e atualize .github/translation-sources.json."))
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              if not warnings:
+                  summary.write("Todas as traduções correspondem às revisões registradas.\n")
+              for path, message in warnings:
+                  print(f"::warning file={path.as_posix()}::{message}")
+                  summary.write(f"- `{path.as_posix()}` — {message}\n")
+          PY

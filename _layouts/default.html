@@ -1,9 +1,28 @@
+{%- assign language = page.lang | default: site.lang -%}
+{%- assign home_url = '/' -%}
+{%- assign description = site.description -%}
+{%- assign alternate_path = page.path | prepend: 'pt-br/' -%}
+{%- if language == 'pt-BR' -%}
+  {%- assign home_url = '/pt-br/' -%}
+  {%- assign description = site.description_pt_br -%}
+  {%- assign alternate_path = page.path | remove_first: 'pt-br/' -%}
+{%- endif -%}
+{%- if page.url == '/' -%}
+  {%- assign alternate = site.pages | where: 'url', '/pt-br/' | first -%}
+{%- elsif page.url == '/pt-br/' -%}
+  {%- assign alternate = site.pages | where: 'url', '/' | first -%}
+{%- else -%}
+  {%- assign alternate = site.pages | where: 'path', alternate_path | first -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "pt-BR" }}">
+<html lang="{{ language }}">
   <head>
     <meta charset="UTF-8">
 
 {% seo %}
+    {% if alternate %}
+      <link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.url | absolute_url }}">
+    {% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,24 +31,33 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
   </head>
   <body>
-    <a id="skip-to-content" href="#content">Pular para o conteúdo.</a>
+    <a id="skip-to-content" href="#content">{% if language == 'pt-BR' %}Pular para o conteúdo{% else %}Skip to content{% endif %}</a>
 
     <header class="page-header" role="banner">
-      <h1 class="project-name"><a href="{{ '/' | relative_url }}">{{ page.title | default: site.title | default: site.github.repository_name }}</a></h1>
-      <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
+      <h1 class="project-name"><a href="{{ home_url | relative_url }}">{{ page.title | default: site.title | default: site.github.repository_name }}</a></h1>
+      <h2 class="project-tagline">{{ page.description | default: description | default: site.github.project_tagline }}</h2>
+      <nav aria-label="{% if language == 'pt-BR' %}Idioma{% else %}Language{% endif %}">
+        {% if language == 'pt-BR' %}
+          <strong lang="pt-BR" aria-current="page">Português</strong>
+          <a class="btn" lang="en-US" hreflang="en-US" href="{{ alternate.url | default: '/' | relative_url }}">English</a>
+        {% else %}
+          <a class="btn" lang="pt-BR" hreflang="pt-BR" href="{{ alternate.url | default: '/pt-br/' | relative_url }}">Português</a>
+          <strong lang="en-US" aria-current="page">English</strong>
+        {% endif %}
+      </nav>
       {% if site.show_downloads %}
         <a href="{{ site.download_url | relative_url }}" class="btn" download>
           <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
           </svg>
-          Latest Companion Version
+          {% if language == 'pt-BR' %}Última versão do Companion{% else %}Latest Companion Version{% endif %}
         </a>
         <a href="{{ site.github.releases_url }}" class="btn">
           <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M9 6h11M9 12h11M9 18h11"/>
             <path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>
           </svg>
-          Other Releases
+          {% if language == 'pt-BR' %}Outras versões{% else %}Other Releases{% endif %}
         </a>
       {% endif %}
     </header>
@@ -38,8 +66,13 @@
       {{ content }}
 
       <footer class="site-footer">
-        <strong class="site-footer-owner">Support the Project</strong>
-        <span class="site-footer-credits">Give the project a <a href="{{ site.github.repository_url }}">star on GitHub</a> or share the tracker with your playgroup.</span>
+        {% if language == 'pt-BR' %}
+          <strong class="site-footer-owner">Apoie o projeto</strong>
+          <span class="site-footer-credits">Dê uma <a href="{{ site.github.repository_url }}">estrela ao projeto no GitHub</a> ou compartilhe o Tracker com seu grupo de jogo.</span>
+        {% else %}
+          <strong class="site-footer-owner">Support the Project</strong>
+          <span class="site-footer-credits">Give the project a <a href="{{ site.github.repository_url }}">star on GitHub</a> or share the tracker with your playgroup.</span>
+        {% endif %}
       </footer>
     </main>
   </body>
