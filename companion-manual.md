@@ -1,4 +1,4 @@
-# Van Der Play Companion PC User Manual
+# Van Der Play Companion User Manual
 
 Companion PC is the Windows app for the [Tracker](tracker-manual.md). Use it to set up a new board, update an installed Tracker, customize hero artwork, and save copies of matches. The executable includes the firmware, base hero catalog, and USB flashing tools. The screenshots show the current Windows interface with example data.
 
