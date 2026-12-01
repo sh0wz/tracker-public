@@ -12,9 +12,9 @@ I created the Tracker because I wanted a dedicated device for logging my matches
 
 Part of what I enjoy about _Flesh and Blood_ is that every hero has a distinct identity. I wanted the Tracker’s screen to reflect the hero I brought to the table. That idea led me to build the Companion, where you can customize a scene for your hero on your computer and use it in your next match.
 
-## 🛠️ Build your own Tracker or order one
+## 🛠️ DIY Tracker or order one
 
-Want to build your own Tracker? Start with the [Shopping List and Assembly Guide](shopping-and-assembly-guide.md). I’ll explain the assembly step by step and share the 3D-printable case. If you’d prefer a ready-to-use Tracker, [contact me](mailto:vanderplay0@gmail.com) to ask about ordering a fully assembled unit.
+To make your own Tracker, start with the [DIY Tracker Guide](shopping-and-assembly-guide.md). I’ll explain the assembly step by step and share the 3D-printable case. If you’d prefer a ready-to-use Tracker, [contact me](mailto:vanderplay0@gmail.com) to ask about ordering a fully assembled unit.
 
 Those sales will help fund the next version of the Tracker. The current model has a 3D-printed enclosure. My goal is to develop a custom printed circuit board (PCB) and give the enclosure a commercial-quality finish.
 
@@ -38,6 +38,10 @@ I created the Tracker and Companion through **Van Der Play**, my store, where I 
 - 🧭 [Roadmap](roadmap.md)
 - 📝 [Changelog](changelog.md)
 
+## ☕ Support
+
+[Support the Tracker on Buy Me a Coffee](https://www.buymeacoffee.com/vanderplay)
+
 ## ✉️ Contact Me
 
-📧 [vanderplay0@gmail.com](mailto:vanderplay0@gmail.com)
+[Send me an email](mailto:vanderplay0@gmail.com)
