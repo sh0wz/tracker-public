@@ -2,14 +2,25 @@
 
 Companion PC is the Windows app for the [Tracker](tracker-manual.md). Use it to set up a new board, update an installed Tracker, customize hero artwork, and save copies of matches. The executable includes the firmware, base hero catalog, and USB flashing tools. The screenshots show the current Windows interface with example data.
 
-## Open and connect
+## Install firmware on a new board
 
-1. Double-click the versioned **Companion PC** executable, such as **Companion PC - 0.10.0.exe**.
-2. Connect the Tracker with a USB data cable and return it to Home.
-3. If the port is missing, click **Refresh Ports**. Choose the Tracker's port in **USB Port**, then click **Read Tracker**.
-4. When you finish, click **Disconnect** to end the Companion session before returning to play.
+![Install Firmware dialog centered on the Companion window with the bootloader and Fabrary options](images/companion/install-firmware.png)
 
-After a successful read, the USB bar shows the Tracker ID, firmware version, and microSD status. For a board with factory firmware or empty flash, select its COM port and go directly to [Install firmware on a new board](#install-firmware-on-a-new-board). If the port keeps disappearing, see [Troubleshooting](troubleshooting.md#the-usb-port-keeps-appearing-and-disappearing).
+1. Open the versioned **Companion PC** executable, such as **Companion PC - 0.10.0.exe**. Connect the LCDWIKI ES3C28P with a USB data cable. Insert a FAT32 microSD card if you want to prepare it during installation.
+2. Select the board's COM port and open **Maintenance → Tracker Firmware → Install Firmware**. Leave **Already in bootloader mode** unchecked for automatic entry over USB. Hover over or focus the help icons for details on bootloader mode and the optional Fabrary import.
+3. A blank board can proceed directly. If another firmware image is detected, the Companion asks for permission to erase the entire internal flash, including the factory firmware and its data. If Tracker firmware is detected, use **Update Firmware** with the Tracker at Home.
+4. If the port is missing or the automatic bootloader connection fails, hold **BOOT** while pressing **RESET** or reconnecting USB. Release **BOOT**, click **Refresh Ports**, select the port, and retry with **Already in bootloader mode** checked.
+5. Keep USB connected while the Companion writes the firmware and LittleFS image. After reboot, complete touchscreen calibration if prompted and return to Home so the Companion can verify the installed version and base catalog. The Tracker shows its USB connection screen while it handles inventory or writes. If the board stays in bootloader mode after writing, press **RESET** with **BOOT** released.
+6. The Companion then prepares the card's `/vdp` folders. If setup fails, insert a FAT32 card or back up the card and format it as FAT32 on your computer. Choose **Retry** to repeat card setup or **Cancel** to skip that step. You can insert a card later and let the first artwork upload create the folders.
+7. With **Import the current catalog from Fabrary** checked, the Companion tries to fetch and install the latest hero list. The bundled catalog works offline. Use **Update from Fabrary** to retry an import later.
+
+## Connect an installed Tracker
+
+1. Open Companion PC, connect the Tracker with a USB data cable, and return it to Home.
+2. If the port is missing, click **Refresh Ports**. Choose the Tracker's port in **USB Port**, then click **Read Tracker**.
+3. When you finish, click **Disconnect** to end the Companion session before returning to play.
+
+After a successful read, the USB bar shows the Tracker ID, firmware version, and microSD status. If the port keeps disappearing, see [Troubleshooting](troubleshooting.md#the-usb-port-keeps-appearing-and-disappearing).
 
 ## Customize the Tracker
 
@@ -60,18 +71,6 @@ Connect the Tracker over USB, click **Read Tracker**, and open **Maintenance →
 - **Scene images** counts installed images once, even when several heroes share an image.
 
 Free space and image counts require Tracker firmware **0.36.4** or newer. Total capacity and the bar require **0.36.5** or newer.
-
-### Install firmware on a new board
-
-![Install Firmware dialog centered on the Companion window with the bootloader and Fabrary options](images/companion/install-firmware.png)
-
-1. Connect the LCDWIKI ES3C28P with a USB data cable. Insert a FAT32 microSD card if you want to prepare it during installation.
-2. Select the board's COM port and open **Maintenance → Tracker Firmware → Install Firmware**. Leave **Already in bootloader mode** unchecked for automatic entry over USB. Hover over or focus the help icons for details on bootloader mode and the optional Fabrary import.
-3. A blank board can proceed directly. If another firmware image is detected, the Companion asks for permission to erase the entire internal flash, including the factory firmware and its data. If Tracker firmware is detected, use **Update Firmware** with the Tracker at Home.
-4. If the port is missing or the automatic bootloader connection fails, hold **BOOT** while pressing **RESET** or reconnecting USB. Release **BOOT**, click **Refresh Ports**, select the port, and retry with **Already in bootloader mode** checked.
-5. Keep USB connected while the Companion writes the firmware and LittleFS image. After reboot, complete touchscreen calibration if prompted and return to Home so the Companion can verify the installed version and base catalog. The Tracker shows its USB connection screen while it handles inventory or writes. If the board stays in bootloader mode after writing, press **RESET** with **BOOT** released.
-6. The Companion then prepares the card's `/vdp` folders. If setup fails, insert a FAT32 card or back up the card and format it as FAT32 on your computer. Choose **Retry** to repeat card setup or **Cancel** to skip that step. You can insert a card later and let the first artwork upload create the folders.
-7. With **Import the current catalog from Fabrary** checked, the Companion tries to fetch and install the latest hero list. The bundled catalog works offline. Use **Update from Fabrary** to retry an import later.
 
 ### Update the Tracker firmware
 

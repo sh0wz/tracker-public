@@ -18,8 +18,19 @@
       <h1 class="project-name"><a href="{{ '/' | relative_url }}">{{ page.title | default: site.title | default: site.github.repository_name }}</a></h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
       {% if site.show_downloads %}
-        <a href="{{ site.download_url | relative_url }}" class="btn" download>Companion.exe</a>
-        <a href="{{ site.github.releases_url }}" class="btn">All Releases</a>
+        <a href="{{ site.download_url | relative_url }}" class="btn" download>
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+          </svg>
+          Latest Companion Version
+        </a>
+        <a href="{{ site.github.releases_url }}" class="btn">
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M9 6h11M9 12h11M9 18h11"/>
+            <path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>
+          </svg>
+          Other Releases
+        </a>
       {% endif %}
     </header>
 
